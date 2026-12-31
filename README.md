@@ -1,8 +1,6 @@
 # Secure Communication & Cryptographic Security Lab
 
-An educational, TLS-inspired client–server protocol implemented in Python to investigate authenticated key exchange, encrypted network communication, and security event detection.
-
-The project combines established cryptographic primitives with a custom protocol and a controlled localhost investigation environment. It is **not a production TLS implementation** and must not be used to protect real sensitive data.
+The project combines established cryptographic primitives with a custom protocol and a controlled localhost investigation environment.
 
 ## Security architecture
 
@@ -33,41 +31,6 @@ Client                         Server
 
 The client trusts a server RSA public key provisioned in advance. The corresponding server private key is password-encrypted in a PEM file. PEM is a key encoding format; the project does not implement an X.509 certificate authority or mutual client authentication.
 
-## Repository layout
-
-```text
-secure-communication/
-├── crypto/
-│   ├── __init__.py
-│   ├── ecdhe.py
-│   ├── rsa_auth.py
-│   ├── key_derivation.py
-│   ├── encryption.py
-│   └── identity.py
-├── protocol/
-│   ├── __init__.py
-│   ├── framing.py
-│   ├── handshake.py
-│   └── security_logging.py
-├── investigations/
-│   ├── __init__.py
-│   ├── plaintext_baseline.py
-│   ├── impersonation_test.py
-│   ├── tampering_test.py
-│   ├── replay_test.py
-│   └── forward_secrecy_test.py
-├── tests/
-│   └── test_security.py
-├── reports/
-│   ├── SECURITY_ASSESSMENT.md
-│   └── evidence/
-├── client.py
-├── server.py
-├── requirements.txt
-└── .gitignore
-```
-
-The following directories are generated locally and should not be committed with secrets or raw session artifacts: `certificates/`, `logs/`, `captures/` and `.venv/`.
 
 ## Setup
 
@@ -152,14 +115,4 @@ python -m pytest tests -v
 
 The suite covers RSA signature validation and rejection, ECDHE agreement and malformed keys, HKDF key separation and transcript binding, bidirectional encryption, tampering, replay, out-of-order records, ciphertext variation, stream framing, and an authenticated-handshake integration test.
 
-## Limitations
 
-- Educational protocol; no formal cryptographic audit or TLS interoperability.
-- Server authentication only; the client is not authenticated as an identity.
-- The trusted RSA public key must be provisioned securely in advance.
-- The normal server is sequential and handles one message per connection.
-- Fresh ECDHE keys support forward secrecy, assuming old ephemeral secrets and session keys are inaccessible; the test demonstrates session isolation, not secure memory erasure or a formal proof.
-- Traffic metadata and message sizes remain observable.
-- Availability, endpoint compromise, denial-of-service resilience, rekeying, certificate lifecycle, production key management, and authenticated session closure are outside the scope.
-
-Use a maintained TLS implementation for real-world secure communication.
