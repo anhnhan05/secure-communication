@@ -138,36 +138,7 @@ python -m pytest tests -v
 
 The suite provides repeatable checks of specified behavior. Retain the terminal summary before claiming that all tests passed; passing a limited suite does not establish complete protocol security.
 
-## 7. Residual risk and recommendations
 
-| Area | Limitation | Recommended action |
-|---|---|---|
-| Protocol assurance | Custom educational handshake, no formal proof or independent audit | Use TLS 1.3 through a maintained, reviewed library in production |
-| Trust | Public key pinned manually; no CA or client identity | Implement secure provisioning, key rotation, revocation, and mutual authentication if required |
-| Availability | Sequential single-message server; timeout and basic input bounds only | Apply connection limits, production timeouts, robust error handling, and resource-exhaustion tests |
-| Secrets | Password-encrypted RSA key; Python cannot guarantee memory erasure | Use appropriate operating-system permissions, key management, and audited cryptographic implementations |
-| Session lifecycle | Limited record handling; no authenticated close or rekeying | Rely on a standard protocol with established session lifecycle and key-update mechanisms |
-| Traffic metadata | Packet sizes, endpoints, and timing remain observable | Document metadata exposure and evaluate padding or traffic-analysis defenses only where justified |
 
-## 8. Evidence completion checklist
-
-Before publishing the final project:
-
-- [x] Preserve the three supplied Wireshark screenshots in the report evidence folder.
-- [ ] Confirm the original encrypted PCAP is available and contains only synthetic local traffic.
-- [ ] Retain impersonation rejection evidence and its JSONL warning.
-- [ ] Retain server-side InvalidTag or message-integrity warning evidence for LAB-03.
-- [ ] Retain replay rejection evidence showing expected sequence 1 and received sequence 0.
-- [ ] Retain the session-isolation test result.
-- [ ] Retain the exact Pytest final summary.
-- [ ] Check Git status and ensure no private keys, credentials, raw logs, or sensitive captures are committed.
-
-## 9. References
-
-- IETF RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3: https://www.rfc-editor.org/rfc/rfc8446
-- IETF RFC 7748 — Elliptic Curves for Security: https://www.rfc-editor.org/rfc/rfc7748
-- IETF RFC 8017 — PKCS #1: RSA Cryptography Specifications Version 2.2: https://www.rfc-editor.org/rfc/rfc8017
-- IETF RFC 5869 — HMAC-based Extract-and-Expand Key Derivation Function: https://www.rfc-editor.org/rfc/rfc5869
-- NIST SP 800-38D — Galois/Counter Mode (GCM): https://csrc.nist.gov/pubs/sp/800/38/d/final
 
 These standards provide context for the primitives and design concepts; this custom lab does not claim conformity with the TLS specification.
